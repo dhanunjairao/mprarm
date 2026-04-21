@@ -15,10 +15,10 @@ public class PotholeReportResponseDTO {
     private Long id;
     private String description;
     private SeverityLevel severity;
+    private String imageUrl;
     private ReportStatus status;
     private Long locationId;
     private Long reportedById;
-    private LocalDateTime reportedDate;
-    private String imagePath;
-    private String contactNumber;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
 }

@@ -24,8 +24,8 @@ public class RepairLogService {
     private final UserService userService;
 
     public RepairLogService(RepairLogRepository repairLogRepository,
-                            WorkOrderService workOrderService,
-                            UserService userService) {
+            WorkOrderService workOrderService,
+            UserService userService) {
         this.repairLogRepository = repairLogRepository;
         this.workOrderService = workOrderService;
         this.userService = userService;
@@ -38,7 +38,7 @@ public class RepairLogService {
             throw new RuntimeException("Completed repair cannot be modified");
         }
 
-        User engineer = userService.getUserEntityById(dto.getTechnicianId());
+        User engineer = userService.getUserEntityById(dto.getUpdatedById());
         if (engineer.getRole() != Role.ENGINEER) {
             throw new RuntimeException("Only ENGINEER can add repair logs");
         }

@@ -14,12 +14,10 @@ public class WorkOrderResponseDTO {
     private Long id;
     private Long potholeReportId;
     private Long assignedToId;
-    private Long slaId;
-    private String description;
-    private WorkStatus status;
-    private String priority;
-    private LocalDateTime createdDate;
-    private LocalDateTime targetCompletionDate;
-    private LocalDateTime completionDate;
-    private String remarks;
+    private Long assignedById;
+    private LocalDateTime startDate;
+    private LocalDateTime expectedCompletionDate;
+    private LocalDateTime actualCompletionDate;
+    private WorkStatus workStatus;
+    private LocalDateTime createdAt;
 }

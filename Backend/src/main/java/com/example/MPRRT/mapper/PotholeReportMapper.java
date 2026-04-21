@@ -20,7 +20,7 @@ public final class PotholeReportMapper {
         PotholeReport entity = new PotholeReport();
         entity.setDescription(dto.getDescription());
         entity.setSeverityLevel(dto.getSeverity());
-        entity.setImageUrl(dto.getImagePath());
+        entity.setImageUrl(dto.getImageUrl());
         entity.setReportedBy(reportedBy);
         entity.setLocation(location);
         entity.setReportStatus(ReportStatus.REPORTED);
@@ -36,11 +36,12 @@ public final class PotholeReportMapper {
         dto.setId(entity.getId());
         dto.setDescription(entity.getDescription());
         dto.setSeverity(entity.getSeverityLevel());
+        dto.setImageUrl(entity.getImageUrl());
         dto.setStatus(entity.getReportStatus());
         dto.setLocationId(entity.getLocation() == null ? null : entity.getLocation().getId());
         dto.setReportedById(entity.getReportedBy() == null ? null : entity.getReportedBy().getId());
-        dto.setReportedDate(entity.getCreatedAt());
-        dto.setImagePath(entity.getImageUrl());
+        dto.setCreatedAt(entity.getCreatedAt());
+        dto.setUpdatedAt(entity.getUpdatedAt());
         return dto;
     }
 }

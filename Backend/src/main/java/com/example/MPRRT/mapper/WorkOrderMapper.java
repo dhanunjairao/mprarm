@@ -12,7 +12,8 @@ public final class WorkOrderMapper {
     private WorkOrderMapper() {
     }
 
-    public static WorkOrder toEntity(WorkOrderRequestDTO dto, PotholeReport potholeReport, User assignedTo, User assignedBy) {
+    public static WorkOrder toEntity(WorkOrderRequestDTO dto, PotholeReport potholeReport, User assignedTo,
+            User assignedBy) {
         if (dto == null) {
             return null;
         }
@@ -21,7 +22,7 @@ public final class WorkOrderMapper {
         entity.setPotholeReport(potholeReport);
         entity.setAssignedTo(assignedTo);
         entity.setAssignedBy(assignedBy);
-        entity.setExpectedCompletionDate(dto.getTargetCompletionDate());
+        entity.setExpectedCompletionDate(dto.getExpectedCompletionDate());
         entity.setWorkStatus(WorkStatus.ASSIGNED);
         return entity;
     }
@@ -35,10 +36,12 @@ public final class WorkOrderMapper {
         dto.setId(entity.getId());
         dto.setPotholeReportId(entity.getPotholeReport() == null ? null : entity.getPotholeReport().getId());
         dto.setAssignedToId(entity.getAssignedTo() == null ? null : entity.getAssignedTo().getId());
-        dto.setStatus(entity.getWorkStatus());
-        dto.setCreatedDate(entity.getCreatedAt());
-        dto.setTargetCompletionDate(entity.getExpectedCompletionDate());
-        dto.setCompletionDate(entity.getActualCompletionDate());
+        dto.setAssignedById(entity.getAssignedBy() == null ? null : entity.getAssignedBy().getId());
+        dto.setStartDate(entity.getStartDate());
+        dto.setExpectedCompletionDate(entity.getExpectedCompletionDate());
+        dto.setActualCompletionDate(entity.getActualCompletionDate());
+        dto.setWorkStatus(entity.getWorkStatus());
+        dto.setCreatedAt(entity.getCreatedAt());
         return dto;
     }
 }

@@ -1,21 +1,21 @@
 package com.example.MPRRT.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.time.LocalDateTime;
-import java.math.BigDecimal;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class RepairLogRequestDTO {
+    @NotNull(message = "Work order ID is required")
     private Long workOrderId;
-    private Long technicianId;
-    private String description;
-    private BigDecimal cost;
-    private LocalDateTime startDate;
-    private LocalDateTime endDate;
-    private String materialsUsed;
+
+    @NotBlank(message = "Update description is required")
+    private String updateDescription;
+
+    @NotNull(message = "Updated by ID is required")
+    private Long updatedById;
 }

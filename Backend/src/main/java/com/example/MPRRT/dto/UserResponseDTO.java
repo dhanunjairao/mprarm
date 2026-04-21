@@ -12,16 +12,9 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class UserResponseDTO {
     private Long id;
-    private String firstName;
-    private String lastName;
+    private String name;
     private String email;
-    private String phone;
+    private String phoneNumber;
     private Role role;
-    private String address;
-    private String city;
-    private String state;
-    private String zipCode;
-    private LocalDateTime createdDate;
-    private LocalDateTime updatedDate;
-    private Boolean isActive;
+    private LocalDateTime createdAt;
 }

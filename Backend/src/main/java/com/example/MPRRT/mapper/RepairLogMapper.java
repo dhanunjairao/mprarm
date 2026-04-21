@@ -18,9 +18,8 @@ public final class RepairLogMapper {
 
         RepairLog entity = new RepairLog();
         entity.setWorkOrder(workOrder);
+        entity.setUpdateDescription(dto.getUpdateDescription());
         entity.setUpdatedBy(updatedBy);
-        entity.setUpdateDescription(dto.getDescription());
-        entity.setUpdatedAt(dto.getEndDate());
         return entity;
     }
 
@@ -32,10 +31,9 @@ public final class RepairLogMapper {
         RepairLogResponseDTO dto = new RepairLogResponseDTO();
         dto.setId(entity.getId());
         dto.setWorkOrderId(entity.getWorkOrder() == null ? null : entity.getWorkOrder().getId());
-        dto.setTechnicianId(entity.getUpdatedBy() == null ? null : entity.getUpdatedBy().getId());
-        dto.setDescription(entity.getUpdateDescription());
-        dto.setStatus(entity.getWorkOrder() == null ? null : entity.getWorkOrder().getWorkStatus());
-        dto.setCreatedDate(entity.getUpdatedAt());
+        dto.setUpdateDescription(entity.getUpdateDescription());
+        dto.setUpdatedById(entity.getUpdatedBy() == null ? null : entity.getUpdatedBy().getId());
+        dto.setUpdatedAt(entity.getUpdatedAt());
         return dto;
     }
 }
